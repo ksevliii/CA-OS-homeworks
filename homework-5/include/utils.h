@@ -10,14 +10,11 @@
 #include <stdio.h>
 
 /**
- \brief Macro for soft condition checking
- Checks the condition. If false, prints an error message to stderr, calls
- perror() with the provided message, and returns from the caller
- \param cond Condition to check
- \param msg Error message
- \param ret Value to return if false
+ * @brief Check a condition and report an error if it fails.
+ * @param cond Condition to check.
+ * @param msg Error message printed to stderr.
+ * @param ret Value to return if the condition is false.
  */
-
 #define SOFT_ASSERT(cond, msg, ret)           \
   do                                          \
   {                                           \
