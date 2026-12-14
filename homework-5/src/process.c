@@ -5,7 +5,6 @@ static void usage(void)
   const char *text =
       "UDP port simulation (Linux / C11)\n"
       "  ./port_server BIND_IP PORT CONFIG [DELAY_MS [LOG]]\n"
-      "  ./port_dispatcher BIND_IP PORT CONFIG [DELAY_MS [LOG]]\n"
       "  ./port_ship SERVER_IP PORT ACTOR_INDEX\n"
       "  ./port_tug SERVER_IP PORT ACTOR_INDEX\n"
       "  ./port_berth SERVER_IP PORT ACTOR_INDEX\n"

@@ -42,6 +42,20 @@ static void waitForWarehouse(Engine *engine, Ship *ship)
   }
 }
 
+static int hasCompatibleCranes(const Resources *resources,
+                               const Ship *ship)
+{
+  int compatible = 0;
+
+  for (int index = 0; index < resources->craneCount; ++index)
+  {
+    if (resources->cranes[index].compatibility[ship->cargoType])
+      ++compatible;
+  }
+
+  return compatible >= ship->cranesNeeded;
+}
+
 int dispatchShip(Engine *engine, Ship *ship)
 {
   Port *port = engine->port;
@@ -49,6 +63,8 @@ int dispatchShip(Engine *engine, Ship *ship)
   {
   case QUEUED:
   {
+    if (ship->cargoVolume && !hasCompatibleCranes(&port->res, ship))
+      return 0;
     int tug = selectTug(engine, ship);
     if (tug < 0)
       return 0;

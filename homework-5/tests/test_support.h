@@ -43,7 +43,7 @@ void stopProcess(pid_t *process, int signalNumber);
 /** @brief Spawn a command with output redirected to a regular file. */
 pid_t launch(char *const arguments[], const char *output);
 
-/** @brief Sleep briefly without a shell or a Python test dependency. */
+/** @brief Pause execution for the specified number of milliseconds. */
 void testPause(int milliseconds);
 
 /** @brief Drop a reply and verify that the crane answers a retry only once per request. */
